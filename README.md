@@ -31,6 +31,7 @@ Official website built with React + Vite
 ## Contact Us
 - **Website:** [https://auspicious-coder.netlify.app/](https://auspicious-coder.netlify.app/)
 - **Email:** auspicious.coder.pvt.ltd@gmail.com
+- **Instagram:** [[auspicious.coder.pvt.ltd@gmail.com](https://www.instagram.com/auspiciouscoder/)]
 
 ---
 

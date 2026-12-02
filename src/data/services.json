@@ -5,7 +5,8 @@
     "description": "End-to-end web applications with Java/Spring or Python backend + React frontend.",
     "icon": "💻",
     "features": ["Java Spring Boot", "React.js", "PostgreSQL", "REST APIs"],
-    "color": "from-blue-500 to-cyan-500"
+    "color": "from-blue-500 to-cyan-500",
+    "expert": "Java + React Experts"
   },
   {
     "id": 2,
@@ -13,7 +14,8 @@
     "description": "Cross-platform mobile apps using Flutter (our specialist) and React Native.",
     "icon": "📱",
     "features": ["Flutter (Dart)", "React Native", "Firebase", "App Deployment"],
-    "color": "from-purple-500 to-pink-500"
+    "color": "from-purple-500 to-pink-500",
+    "expert": "Flutter Specialist"
   },
   {
     "id": 3,
@@ -21,7 +23,8 @@
     "description": "Robust backend systems with Java or Python for web and mobile apps.",
     "icon": "⚙️",
     "features": ["Java Spring", "Python FastAPI", "PostgreSQL", "API Design"],
-    "color": "from-green-500 to-emerald-500"
+    "color": "from-green-500 to-emerald-500",
+    "expert": "Backend Team"
   },
   {
     "id": 4,
@@ -29,7 +32,8 @@
     "description": "Modern, responsive UI with React.js - our frontend specialist handles complex interfaces.",
     "icon": "🎨",
     "features": ["React.js", "TypeScript", "Tailwind CSS", "State Management"],
-    "color": "from-orange-500 to-red-500"
+    "color": "from-orange-500 to-red-500",
+    "expert": "React Frontend Expert"
   },
   {
     "id": 5,
@@ -37,7 +41,8 @@
     "description": "Full-featured web apps using Laravel PHP framework with MySQL.",
     "icon": "🚀",
     "features": ["Laravel", "MySQL", "Vue.js/React", "Admin Panels"],
-    "color": "from-red-500 to-pink-500"
+    "color": "from-red-500 to-pink-500",
+    "expert": "Laravel Developer"
   },
   {
     "id": 6,
@@ -45,6 +50,7 @@
     "description": "Architecture reviews, code audits, and tech stack guidance from our senior developers.",
     "icon": "🧠",
     "features": ["Architecture Design", "Code Review", "Tech Stack Advice", "MVP Planning"],
-    "color": "from-indigo-500 to-blue-500"
+    "color": "from-indigo-500 to-blue-500",
+    "expert": "Senior Architects"
   }
 ]

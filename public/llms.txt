@@ -1,0 +1,18 @@
+# Auspicious Coder
+
+A forward-thinking IT solutions and software development company based in Noida, India. Founded and led by CEO Dheeraj.
+
+## Tech Stack & Focus
+- Frontend: React, Vite, Tailwind CSS, HTML, CSS, JavaScript
+- Backend & Apps: Java, Python, Node.js
+- Specialization: Custom web applications, desktop apps, enterprise software, and digital transformation.
+
+## Key Services
+- Web & Mobile App Development
+- Java Enterprise & Cloud Solutions
+- IT Consulting & Custom Software Design
+
+## Official Links
+- Website: https://netlify.app
+- GitHub: https://github.com
+- Contact Email: auspicious.coder.pvt.ltd@gmail.com

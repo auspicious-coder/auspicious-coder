@@ -3,48 +3,214 @@
     "id": 1,
     "name": "Dheeraj Kumar",
     "role": "CEO & Founder",
-    "bio": "2+ years in software architecture. Passionate about building scalable tech solutions.",
-    "image": "/src/assets/images/ceo-dheeraj.jpeg",
+    "bio": "Leads the company's vision, business strategy, and innovation while driving the development of impactful digital products and technology solutions.",
+    "image": "/assets/team/ceo-dheeraj.jpeg",
     "social": {
       "linkedin": "https://linkedin.com/in/dheerajkumar",
       "twitter": "https://twitter.com/dheerajdev",
       "github": "https://github.com/mrdheerajcs"
     },
-    "skills": ["Leadership", "Architecture", "Cloud", "AI/ML"]
+    "skills": [
+      "Leadership",
+      "Business Strategy",
+      "Software Architecture",
+      "Innovation",
+      "Team Management"
+    ]
   },
   {
     "id": 2,
-    "name": "Riya Sharma",
-    "role": "CTO",
-    "bio": "Ex-Google engineer. Specializes in scalable systems and cutting-edge tech.",
-    "image": "/assets/images/cto-riya.jpg",
+    "name": "Ashish Singha",
+    "role": "Business Analyst",
+    "bio": "Analyzes business requirements, coordinates with teams, and helps transform business objectives into effective technical solutions.",
+    "image": "/assets/team/business-analyst-ashish.jpg",
     "social": {
-      "linkedin": "https://linkedin.com/in/riyasharma",
-      "twitter": "https://twitter.com/riyatech"
+      "linkedin": "https://linkedin.com/in/ashishsingh"
     },
-    "skills": ["System Design", "DevOps", "Microservices", "Security"]
+    "skills": [
+      "Business Analysis",
+      "Requirement Gathering",
+      "Documentation",
+      "Agile",
+      "Client Communication"
+    ]
   },
   {
     "id": 3,
-    "name": "Arjun Patel",
-    "role": "Lead Full-Stack Developer",
-    "bio": "Full-stack wizard with expertise in React, Node.js, and cloud platforms.",
-    "image": "/assets/images/lead-dev-arjun.jpg",
+    "name": "Ishan Sharma",
+    "role": "AI Developer",
+    "bio": "Works on intelligent applications and AI-powered solutions using machine learning, automation, and modern artificial intelligence technologies.",
+    "image": "/assets/team/ai-developer-ishan.jpeg",
     "social": {
-      "linkedin": "https://linkedin.com/in/arjunpatel",
-      "github": "https://github.com/arjun-dev"
+      "linkedin": "https://www.linkedin.com/in/ishansharma2911/",
+      "github": "https://github.com/isharma1576"
     },
-    "skills": ["React", "Node.js", "AWS", "TypeScript"]
+    "skills": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Python",
+      "Generative AI",
+      "AI Integration"
+    ]
   },
   {
     "id": 4,
-    "name": "Priya Singh",
-    "role": "Project Manager",
-    "bio": "Ensures projects are delivered on time with exceptional quality.",
-    "image": "/assets/images/project-manager-priya.jpg",
+    "name": "Hariom Bhardwaj",
+    "role": "UI/UX Developer",
+    "bio": "Designs intuitive and visually engaging user interfaces while focusing on seamless user experiences and responsive frontend development.",
+    "image": "/assets/team/ui-ux-developer-hariom.jpeg",
     "social": {
-      "linkedin": "https://linkedin.com/in/priyasingh"
+      "linkedin": "https://www.linkedin.com/in/hariom-bhardwaj-0147b7249/",
+      "github": "https://github.com/HariomBhardwaj19"
     },
-    "skills": ["Agile", "Scrum", "Client Relations", "Quality Assurance"]
+    "skills": [
+      "UI Design",
+      "UX Design",
+      "Figma",
+      "React.js",
+      "Responsive Design",
+      "Frontend Development"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Saubhagya",
+    "role": "Full Stack Developer",
+    "bio": "Develops complete web applications by working across frontend interfaces, backend services, APIs, and database integration.",
+    "image": "/assets/team/fullstack-developer-saubhagya.jpeg",
+    "social": {
+      "linkedin": "https://www.linkedin.com/in/soubhagya-ranjan-717a41240/",
+      "github": "https://github.com/Soubhagyaranjanpani"
+    },
+    "skills": [
+      "Frontend Development",
+      "Backend Development",
+      "API Integration",
+      "Database Management",
+      "Web Development"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Pawan Prajapati",
+    "role": "Laravel Developer",
+    "bio": "Builds dynamic and secure web applications using Laravel, PHP, and backend technologies with a focus on efficient application development.",
+    "image": "/assets/team/laravel-developer-pawan.jpg",
+    "social": {},
+    "skills": [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "REST APIs",
+      "Backend Development",
+      "Database Management"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Saurabh Kumar",
+    "role": "Flutter Developer",
+    "bio": "Develops cross-platform mobile applications using Flutter, focusing on responsive interfaces, smooth performance, and user-friendly experiences.",
+    "image": "/assets/team/flutter-developer-saurabh.jpg",
+    "social": {
+      "linkedin": "https://www.linkedin.com/in/saurabh-kumar-skr/",
+      "github": "https://github.com/saurabhkumar-sk"
+    },
+    "skills": [
+      "Flutter",
+      "Dart",
+      "Mobile App Development",
+      "Firebase",
+      "REST API Integration"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Devansh Ganwar",
+    "role": "Java Backend Developer",
+    "bio": "Develops backend applications and services using Java, focusing on application logic, API development, database connectivity, and server-side functionality.",
+    "image": "/assets/team/java-developer-devansh.jpeg",
+    "social": {
+      "linkedin": "https://www.linkedin.com/in/devansh-gangwar-835313293/",
+      "github": "https://github.com/devansh9058"
+    },
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "REST APIs",
+      "SQL",
+      "Backend Development",
+      "OOP"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Ajay Kumar",
+    "role": "Flutter Developer",
+    "bio": "Creates cross-platform mobile applications with Flutter, building interactive interfaces and integrating APIs for smooth mobile experiences.",
+    "image": "/assets/team/flutter-developer-ajay.jpg",
+    "social": {
+      "linkedin": "https://www.linkedin.com/in/ajay-kumar-8910aa261/"
+    },
+    "skills": [
+      "Flutter",
+      "Dart",
+      "Mobile App Development",
+      "Firebase",
+      "UI Development",
+      "API Integration"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Achyuta Kumar Nayak",
+    "role": "Full Stack Developer",
+    "bio": "Works on end-to-end web application development, combining frontend interfaces, backend functionality, and database integration.",
+    "image": "/assets/team/fullstack-developer-nayak.jpeg",
+    "social": {
+      "linkedin": "https://www.linkedin.com/in/achyuta-kumar-nayak",
+      "github": "https://github.com/AchyutaKumarNayak"
+    },
+    "skills": [
+      "Frontend Development",
+      "Backend Development",
+      "REST APIs",
+      "Database Management",
+      "Full Stack Development"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Ankit Singh",
+    "role": "SEO & Sales Executive",
+    "bio": "Drives online visibility and business growth through search engine optimization, digital marketing strategies, lead generation, and client relationship management.",
+    "image": "/assets/team/ankit-singh.jpeg",
+    "social": {},
+    "skills": [
+      "Search Engine Optimization (SEO)",
+      "Keyword Research",
+      "On-Page SEO",
+      "Off-Page SEO",
+      "Lead Generation",
+      "Sales & Marketing",
+      "Client Communication"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Ajit Kumar Pandey",
+    "role": "Java Backend Developer",
+    "bio": "Develops robust and scalable backend applications using Java and Spring Boot, focusing on REST API development, database integration, server-side logic, and application performance.",
+    "image": "/assets/team/ajit-kumar-pandey.jpeg",
+    "social": {},
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "REST API Development",
+      "SQL",
+      "Database Management",
+      "Backend Development",
+      "Object-Oriented Programming (OOP)"
+    ]
   }
 ]

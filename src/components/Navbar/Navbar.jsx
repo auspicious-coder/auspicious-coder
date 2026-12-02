@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import Button from '../UI/Button';
 import DarkModeToggle from '../UI/DarkModeToggle';
 import MobileMenu from './MobileMenu';
-import Logo from "@/assets/logos/auspicious-coders-logo.svg";
+import Logo from "@/assets/logos/auspicious-coders-logo.png";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -28,7 +28,7 @@ const Navbar = () => {
               <img
                 src={Logo}
                 alt="Auspicious Coder"
-                className="w-10 h-10"
+                className="w-12 h-12"
               />
               <span className="text-2xl font-bold gradient-text hidden sm:block">
                 Auspicious Coder

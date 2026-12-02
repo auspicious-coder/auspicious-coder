@@ -2,8 +2,9 @@ import { Facebook, Twitter, Linkedin, Github, Mail, Phone, MapPin } from "lucide
 import { FaXTwitter } from "react-icons/fa6";
 import { footerData } from "../../data/footerData";
 import { FaWhatsapp } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
 
-const iconMap = { Facebook, FaXTwitter, Linkedin, Github };
+const iconMap = { Facebook, FaXTwitter, FaInstagram ,Linkedin, Github, };
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();

@@ -7,6 +7,7 @@ export const footerData = {
         socialLinks: [
             { name: "Facebook", url: "#", icon: "Facebook" },
             { name: "Twitter", url: "#", icon: "FaXTwitter" },
+            { name: "Instagram", url: "https://www.instagram.com/auspiciouscoder/", icon: "FaInstagram" },
             { name: "Linkedin", url: "#", icon: "Linkedin" },
             { name: "Github", url: "https://github.com/auspicious-coder", icon: "Github" },
         ],
@@ -41,8 +42,8 @@ export const footerData = {
     }
     ,
     policies: [
-        { name: "Privacy Policy", url: "#" },
-        { name: "Terms of Service", url: "#" },
-        { name: "Cookie Policy", url: "#" },
+        { name: "Privacy Policy", url: "/privacy-policy" },
+        { name: "Terms of Service", url: "/terms-of-service" },
+        { name: "Cookie Policy", url: "/cookie-policy" },
     ],
 };

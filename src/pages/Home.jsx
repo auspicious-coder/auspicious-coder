@@ -23,7 +23,7 @@ const Home = () => {
       <Projects />
       <About />
       <Team />
-      <Testimonials />
+      {/* <Testimonials /> */}
       <Contact />
       <Footer />
     </>
