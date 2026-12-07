@@ -1,81 +1,144 @@
-import { Facebook, Twitter, Linkedin, Github, Mail, Phone, MapPin } from "lucide-react";
-import { FaXTwitter } from "react-icons/fa6";
-import { footerData } from "../../data/footerData";
-import { FaWhatsapp } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
+import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
+import {
+  Facebook,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  ArrowUpRight,
+} from 'lucide-react';
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
+import { footerData } from '../../data/footerData';
+import Logo from '@/assets/logos/auspicious-coders-logo.png';
+import { useDeviceCapabilities } from '../../hooks/useDeviceCapabilities';
 
-const iconMap = { Facebook, FaXTwitter, FaInstagram ,Linkedin, Github, };
+const ICON_MAP = {
+  Facebook,
+  FaXTwitter,
+  FaInstagram,
+  Linkedin,
+  Github,
+};
+
+const QUICK_LINK_HREF = {
+  'Home': '#home',
+  'Services': '#services',
+  'Tech Stack': '#tech-stack',
+  'Projects': '#projects',
+  'About Us': '#about',
+  'Team': '#team',
+  'Contact': '#contact',
+};
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const { company, quickLinks, services, contact, policies } = footerData;
+  const { prefersReducedMotion } = useDeviceCapabilities();
 
   return (
-    <footer className="bg-gradient-to-b from-gray-900 to-gray-950 text-white pt-16 pb-8">
-      <div className="container-custom">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <footer className="relative bg-[#030612] text-slate-300 pt-16 sm:pt-20 pb-10 border-t border-white/10 overflow-hidden">
+      {/* Subtle Top Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-48 bg-blue-600/10 rounded-full blur-[110px] pointer-events-none"
+      />
 
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center space-x-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-r from-primary-600 to-accent rounded-xl flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold text-2xl">
-                  {company.acronym}
+      <div className="container-custom relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <a href="#home" className="inline-flex items-center gap-3 group cursor-pointer">
+              <div className="w-11 h-11 rounded-full bg-white p-0.5 ring-2 ring-cyan-400/35 shadow-lg overflow-hidden shrink-0">
+                <img
+                  src={Logo}
+                  alt="Auspicious Coder Logo"
+                  width="44"
+                  height="44"
+                  className="w-full h-full object-contain rounded-full"
+                />
+              </div>
+              <div>
+                <span className="font-heading text-xl font-bold text-white group-hover:text-cyan-300 transition-colors block">
+                  {company.name}
+                </span>
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">
+                  Digital Agency
                 </span>
               </div>
-              <span className="text-2xl font-bold">{company.name}</span>
-            </div>
+            </a>
 
-            <p className="text-gray-400 mb-6 leading-relaxed">
+            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               {company.description}
             </p>
 
-            <div className="flex space-x-4">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               {company.socialLinks.map(({ name, url, icon }) => {
-                const Icon = iconMap[icon];
+                const Icon = ICON_MAP[icon] || Github;
+                const isExternal = url && url.startsWith('http');
                 return (
-                  <a
+                  <motion.a
                     key={name}
-                    href={url}
-                    aria-label={name}
-                    className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center 
-                hover:bg-primary-600 hover:scale-110 transition-all duration-300"
+                    href={isExternal ? url : '#contact'}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    aria-label={isExternal ? `${name} (opens in new tab)` : `${name} (contact us)`}
+                    whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.08 }}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+                    className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-blue-600/80 hover:border-cyan-400/50 transition-colors cursor-pointer"
                   >
-                    <Icon size={18} />
-                  </a>
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </motion.a>
                 );
               })}
             </div>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-semibold mb-6">Quick Links</h3>
-            <ul className="space-y-3">
-              {quickLinks.map((item) => (
-                <li key={item}>
-                  <a
-                    href={`#${item.toLowerCase().replace(" ", "-")}`}
-                    className="text-gray-400 hover:text-primary-400 transition-colors"
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
+          <div className="lg:col-span-2">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-white mb-5">
+              Navigation
+            </h3>
+            <ul className="space-y-2.5">
+              {quickLinks.map((item) => {
+                const href = QUICK_LINK_HREF[item] || `#${item.toLowerCase().replace(/\s+/g, '-')}`;
+                return (
+                  <li key={item}>
+                    <a
+                      href={href}
+                      className="group inline-flex items-center gap-1 text-sm text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer py-0.5"
+                    >
+                      <span>{item}</span>
+                      <ArrowUpRight
+                        className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           {/* Services */}
-          <div>
-            <h3 className="text-lg font-semibold mb-6">Services</h3>
-            <ul className="space-y-3">
+          <div className="lg:col-span-3">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-white mb-5">
+              Services
+            </h3>
+            <ul className="space-y-2.5">
               {services.map((service) => (
                 <li key={service}>
                   <a
                     href="#services"
-                    className="text-gray-400 hover:text-primary-400 transition-colors"
+                    className="group inline-flex items-center gap-1 text-sm text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer py-0.5"
                   >
-                    {service}
+                    <span>{service}</span>
                   </a>
                 </li>
               ))}
@@ -83,25 +146,24 @@ const Footer = () => {
           </div>
 
           {/* Contact Info */}
-          <div>
-            <h3 className="text-lg font-semibold mb-6">Contact Us</h3>
-            <div className="space-y-4">
-
-              <div className="flex items-start space-x-3">
-                <MapPin className="w-5 h-5 text-primary-400 mt-1" />
-                <span className="text-gray-400 whitespace-pre-line">
-                  {contact.address}
-                </span>
+          <div className="lg:col-span-3">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-white mb-5">
+              Contact Us
+            </h3>
+            <div className="space-y-4 text-sm">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-cyan-400 mt-1 shrink-0" aria-hidden="true" />
+                <span className="text-slate-400">{contact.address}</span>
               </div>
 
-              <div className="flex items-start space-x-3">
-                <Phone className="w-5 h-5 text-primary-400 mt-1" />
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 text-cyan-400 mt-1 shrink-0" aria-hidden="true" />
                 <div className="flex flex-col space-y-1">
                   {contact.phone.map((number) => (
                     <a
                       key={number}
-                      href={`tel:${number.replace(/\s/g, "")}`}
-                      className="text-gray-400 hover:text-primary-400 transition-colors"
+                      href={`tel:${number.replace(/\s/g, '')}`}
+                      className="text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
                     >
                       {number}
                     </a>
@@ -109,52 +171,51 @@ const Footer = () => {
                 </div>
               </div>
 
-              <div className="flex items-start space-x-3">
-                <Mail className="w-5 h-5 text-primary-400 mt-1" />
+              <div className="flex items-start gap-3">
+                <Mail className="w-4 h-4 text-cyan-400 mt-1 shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${contact.email}`}
-                  className="text-gray-400 hover:text-primary-400 transition-colors break-all"
+                  className="text-slate-400 hover:text-cyan-300 transition-colors break-all cursor-pointer"
                 >
                   {contact.email}
                 </a>
               </div>
 
-              <div className="flex items-start space-x-3 mt-4">
-                <FaWhatsapp className="w-5 h-5 text-green-400 mt-1" />
+              <div className="flex items-start gap-3">
+                <FaWhatsapp className="w-4 h-4 text-emerald-400 mt-1 shrink-0" aria-hidden="true" />
                 <a
-                  href={`https://wa.me/${contact.whatsapp?.replace(/\s/g, "")}`}
-                  className="text-gray-400 hover:text-green-400 transition-colors"
+                  href={`https://wa.me/${contact.whatsapp?.replace(/[^\d]/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-400 hover:text-emerald-400 transition-colors cursor-pointer"
                 >
                   WhatsApp: {contact.whatsapp}
                 </a>
               </div>
-
             </div>
           </div>
-
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-500 text-sm">
+        {/* Bottom Legal Bar */}
+        <div className="border-t border-white/10 mt-12 pt-7 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs sm:text-sm text-slate-500 text-center md:text-left">
             © {currentYear} {company.name}. All rights reserved.
           </p>
 
-          <div className="flex space-x-6 mt-4 md:mt-0">
+          <nav aria-label="Legal links" className="flex flex-wrap justify-center gap-5 sm:gap-6">
             {policies.map(({ name, url }) => (
-              <a
+              <Link
                 key={name}
-                href={url}
-                className="text-gray-400 hover:text-white transition-colors text-sm"
+                to={url}
+                className="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
                 {name}
-              </a>
+              </Link>
             ))}
-          </div>
+          </nav>
         </div>
       </div>
     </footer>
-
   );
 };
 

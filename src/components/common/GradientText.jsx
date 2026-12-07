@@ -1,6 +1,6 @@
 const GradientText = ({ children, className = '' }) => {
   return (
-    <span className={`gradient-text ${className}`}>
+    <span className={`gradient-text animate-gradient-flow ${className}`}>
       {children}
     </span>
   );

@@ -212,5 +212,25 @@
       "Backend Development",
       "Object-Oriented Programming (OOP)"
     ]
+  },
+  {
+    "id": 13,
+    "name": "Arup Sangam Panda",
+    "role": "Full Stack & Backend Specialist",
+    "bio": "Expert in backend engineering with Java Spring Boot and MERN stack, crafting modern TypeScript, React, Tailwind CSS, and Bootstrap frontends powered by SQL, MySQL, MongoDB, and REST APIs.",
+    "image": "/assets/team/fullstack-developer-arup.jpeg",
+    "social": {},
+    "skills": [
+      "Java Spring Boot",
+      "MERN Stack",
+      "TypeScript",
+      "React.js",
+      "Tailwind CSS",
+      "Bootstrap",
+      "MySQL",
+      "MongoDB",
+      "SQL",
+      "REST APIs"
+    ]
   }
 ]

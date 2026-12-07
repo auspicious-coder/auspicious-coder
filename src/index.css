@@ -1,26 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --surface-bg: #f8fafc;
+    --surface-elevated: #ffffff;
+    --surface-border: rgba(15, 23, 42, 0.08);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --grid-line: rgba(15, 23, 42, 0.05);
+  }
+
+  .dark {
+    --surface-bg: #030612;
+    --surface-elevated: #0b1021;
+    --surface-border: rgba(148, 163, 184, 0.14);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --grid-line: rgba(148, 163, 184, 0.07);
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
   }
-  
+
   body {
-    @apply bg-white text-gray-900 dark:bg-dark-bg dark:text-dark-text;
-    font-family: 'Inter', sans-serif;
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.025em;
   }
-  
+
   ::selection {
-    @apply bg-primary-500 text-white;
+    background-color: rgba(59, 130, 246, 0.3);
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
   }
 }
 
@@ -28,20 +57,46 @@
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
-  
+
   .gradient-text {
-    @apply bg-gradient-to-r from-primary-600 to-accent bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500 dark:from-cyan-300 dark:via-blue-400 dark:to-violet-400 bg-clip-text text-transparent;
   }
-  
-  .glass-effect {
-    @apply backdrop-blur-lg bg-white/10 dark:bg-dark-card/30 border border-white/20 dark:border-gray-700/50;
+
+  .glass-surface {
+    @apply backdrop-blur-xl bg-white/75 dark:bg-[#0b1021]/75 border border-slate-200/80 dark:border-white/10;
   }
-  
+
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/90 dark:bg-[#0b1021]/80 border border-slate-200/90 dark:border-white/[0.09] shadow-[0_8px_32px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.45)];
+  }
+
   .btn-primary {
-    @apply px-8 py-3 rounded-lg font-semibold bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 shadow-lg shadow-blue-600/25 transition-all duration-300;
   }
-  
+
   .btn-secondary {
-    @apply px-8 py-3 rounded-lg font-semibold border-2 border-primary-600 text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all duration-300;
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold border border-slate-300 dark:border-white/15 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/10 transition-all duration-300;
+  }
+
+  .hero-title-clamp {
+    font-size: clamp(2.05rem, 6vw, 5.15rem);
+    line-height: 0.98;
+  }
+
+  .section-title-clamp {
+    font-size: clamp(2rem, 4.2vw, 3.35rem);
+    line-height: 1.08;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .pt-safe {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+  .min-h-dvh-screen {
+    min-height: 100dvh;
   }
 }

@@ -1,128 +1,143 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, CheckCircle2, Mail, Phone, Rocket } from 'lucide-react';
 import Button from '../components/UI/Button';
-import Loader from '../components/UI/Loader';
+import DarkModeToggle from '../components/UI/DarkModeToggle';
+import Logo from '@/assets/logos/auspicious-coders-logo.png';
+import { footerData } from '../data/footerData';
+import { Reveal } from '../components/motion/MotionPrimitives';
+
+const MILESTONES = [
+  { label: 'Core Architecture', value: '100%' },
+  { label: 'UI Engineering', value: '95%' },
+  { label: 'QA & Polish', value: '90%' },
+  { label: 'Release Readiness', value: '85%' },
+];
 
 const ComingSoon = () => {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0
-  });
+  const [email, setEmail] = useState('');
+  const [notified, setNotified] = useState(false);
 
-  const launchDate = new Date('2024-06-01T00:00:00').getTime();
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      const now = new Date().getTime();
-      const distance = launchDate - now;
-
-      setTimeLeft({
-        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-        seconds: Math.floor((distance % (1000 * 60)) / 1000)
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [launchDate]);
-
-  const TimeBox = ({ value, label }) => (
-    <div className="text-center">
-      <div className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary-600 to-accent bg-clip-text text-transparent">
-        {value.toString().padStart(2, '0')}
-      </div>
-      <div className="text-sm md:text-base text-gray-600 dark:text-gray-400 mt-2">
-        {label}
-      </div>
-    </div>
-  );
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setNotified(true);
+    setEmail('');
+  };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-gray-50 to-white dark:from-dark-bg dark:to-gray-900 p-6">
-      <div className="text-center max-w-4xl mx-auto">
-        {/* Logo */}
-        <div className="flex items-center justify-center space-x-3 mb-8">
-          <div className="w-12 h-12 bg-gradient-to-r from-primary-600 to-accent rounded-xl flex items-center justify-center">
-            <span className="text-white font-bold text-2xl">AC</span>
+    <div className="min-h-dvh-screen bg-slate-50 dark:bg-[#030612] text-slate-700 dark:text-slate-300 relative overflow-hidden flex flex-col transition-colors duration-300">
+      <div aria-hidden="true" className="absolute inset-0 bg-aurora-mesh pointer-events-none" />
+      <div aria-hidden="true" className="absolute inset-0 bg-tech-grid opacity-45 pointer-events-none" />
+
+      <header className="relative z-10 border-b border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-[#050814]/70 backdrop-blur-xl">
+        <div className="container-custom py-4 flex items-center justify-between">
+          <Link to="/" className="inline-flex items-center gap-2.5 min-h-[44px]">
+            <div className="w-9 h-9 rounded-full bg-white p-0.5 ring-2 ring-blue-500/30 dark:ring-cyan-400/35 overflow-hidden">
+              <img
+                src={Logo}
+                alt="Auspicious Coder"
+                width="36"
+                height="36"
+                className="w-full h-full object-contain rounded-full"
+              />
+            </div>
+            <span className="font-heading font-bold text-slate-900 dark:text-white">
+              Auspicious Coder
+            </span>
+          </Link>
+
+          <DarkModeToggle />
+        </div>
+      </header>
+
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-16">
+        <Reveal className="w-full max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-surface text-xs font-mono uppercase tracking-[0.16em] text-blue-700 dark:text-cyan-300 mb-6">
+            <Rocket className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Launching Soon</span>
           </div>
-          <span className="text-3xl font-bold gradient-text">Auspicious Coder</span>
-        </div>
 
-        {/* Main Content */}
-        <h1 className="text-4xl md:text-6xl font-bold mb-6">
-          Something{' '}
-          <span className="gradient-text">Amazing</span>{' '}
-          is Coming Soon
-        </h1>
-        
-        <p className="text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
-          We're working hard to bring you an incredible new experience. 
-          Our website is under construction, but we'll be launching very soon!
-        </p>
+          <h1 className="section-title-clamp font-heading font-bold text-slate-900 dark:text-white mb-5">
+            Something <span className="gradient-text">Extraordinary</span> is in Build
+          </h1>
 
-        {/* Countdown Timer */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-          <TimeBox value={timeLeft.days} label="Days" />
-          <TimeBox value={timeLeft.hours} label="Hours" />
-          <TimeBox value={timeLeft.minutes} label="Minutes" />
-          <TimeBox value={timeLeft.seconds} label="Seconds" />
-        </div>
-
-        {/* Notify Form */}
-        <div className="bg-white dark:bg-dark-card rounded-2xl p-8 shadow-xl max-w-md mx-auto mb-12">
-          <h3 className="text-xl font-bold mb-4">Get Notified When We Launch</h3>
-          <form className="space-y-4">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500"
-            />
-            <Button type="submit" className="w-full">
-              Notify Me
-            </Button>
-          </form>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
-            We'll send you an email when we're ready. No spam, promise!
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto mb-10 leading-relaxed">
+            Our engineering squad is putting the final touches on this module. Leave your email or
+            reach out directly to our team.
           </p>
-        </div>
 
-        {/* Contact Info */}
-        <div className="space-y-4">
-          <p className="text-gray-600 dark:text-gray-400">
-            Have urgent inquiries? Contact us at:
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center space-y-3 sm:space-y-0 sm:space-x-6">
-            <a 
-              href="mailto:hello@auspiciouscoders.com"
-              className="text-primary-600 dark:text-primary-400 font-semibold hover:underline"
-            >
-              ✉️ hello@auspiciouscoders.com
-            </a>
-            <a 
-              href="tel:+15551234567"
-              className="text-primary-600 dark:text-primary-400 font-semibold hover:underline"
-            >
-              📞 +1 (555) 123-4567
-            </a>
+          {/* Build Progress Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-10">
+            {MILESTONES.map((item) => (
+              <div key={item.label} className="glass-card rounded-2xl p-4">
+                <div className="font-heading text-2xl sm:text-3xl font-bold gradient-text">
+                  {item.value}
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{item.label}</div>
+              </div>
+            ))}
           </div>
-        </div>
 
-        {/* Progress Bar */}
-        <div className="mt-12">
-          <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
-            <span>Development Progress</span>
-            <span>85%</span>
+          {/* Notify Box */}
+          <div className="glass-card rounded-3xl p-6 sm:p-8 max-w-md mx-auto mb-10 text-left">
+            <h2 className="font-heading text-lg font-bold text-slate-900 dark:text-white mb-3 text-center">
+              Get Notified on Release
+            </h2>
+
+            {notified ? (
+              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-2.5 text-emerald-700 dark:text-emerald-300 text-sm">
+                <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span>You&apos;re on the early-access list. We&apos;ll notify you at launch!</span>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-3">
+                <label htmlFor="notify-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="notify-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:border-blue-500 dark:focus:border-cyan-400"
+                />
+                <Button type="submit" className="w-full">
+                  Notify Me
+                </Button>
+              </form>
+            )}
           </div>
-          <div className="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2">
-            <div 
-              className="bg-gradient-to-r from-primary-600 to-accent h-2 rounded-full"
-              style={{ width: '85%' }}
-            ></div>
+
+          {/* Real Contact Info */}
+          <div className="flex flex-wrap items-center justify-center gap-4 text-sm mb-8">
+            <a
+              href={`mailto:${footerData.contact.email}`}
+              className="inline-flex items-center gap-2 text-blue-600 dark:text-cyan-300 font-semibold hover:underline"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span>{footerData.contact.email}</span>
+            </a>
+            <a
+              href={`tel:${footerData.contact.phone[0].replace(/\s/g, '')}`}
+              className="inline-flex items-center gap-2 text-blue-600 dark:text-cyan-300 font-semibold hover:underline"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              <span>{footerData.contact.phone[0]}</span>
+            </a>
           </div>
-        </div>
-      </div>
+
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl glass-surface text-sm font-semibold text-slate-800 dark:text-white hover:border-blue-500/40 dark:hover:border-cyan-400/40 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Back to Home</span>
+          </Link>
+        </Reveal>
+      </main>
     </div>
   );
 };
